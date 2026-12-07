@@ -1,0 +1,239 @@
+\documentclass[11pt]{amsart}
+\usepackage{fullpage}
+\usepackage{amssymb,mathtools,array}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Sums of two primes of adjacent degrees in Hayes boxes},pdfauthor={Ruiyi Zhang}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\numberwithin{equation}{section}
+\newcommand{\Pj}{\mathcal P}
+\newcommand{\decl}[1]{\textup{(\nolinkurl{#1})}}
+\newcommand{\tsub}{\mathbin{\dot-}}
+\begin{document}
+\title[Prime sums in Hayes boxes]{Sums of two primes of adjacent degrees in Hayes boxes}
+\author{Ruiyi Zhang}
+\date{December 7, 2026}
+\address{Independent Researcher, Columbia, Maryland, USA}
+\email{ryzfsu@gmail.com}
+\subjclass[2020]{Primary 11T55, 11P32}
+\keywords{polynomial Goldbach problem, Hayes characters, finite fields}
+\begin{abstract}
+We work over the field with three elements. We give a condition under which a sum of monic irreducibles of degrees $n-1,n$ lies in a prescribed residue class and has prescribed leading coefficients. Let the modulus be monic of degree $d$ with $r$ distinct irreducible factors, and prescribe $\ell$ coefficients below the leading term. For $n\ge7$ the condition is $16\cdot2^r n^2\le3^{n-d-2\ell}$. The proof shows that few classes contain no prime of a given degree, and that there are more pairs of units with the prescribed sum than such classes.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Write $K=\mathbb F_3$ and call a monic irreducible in $K[t]$ a prime. For a monic polynomial $M$, let $\omega(M)$ count its distinct prime factors. For natural numbers $a,b$, put $a\tsub b=\max\{a-b,0\}$. Write $[t^j]F$ for the coefficient of $t^j$ in $F$.
+
+Names in parentheses are the corresponding declarations in the Lean formalization.
+
+\begin{theorem}\label{th:main}
+\textup{(i)} Let $M,A\in K[t]$ and let $n$ be a natural number. Suppose that $M$ is monic, $n\ge7$, and
+\[
+ 16\cdot 2^{\omega(M)}n^2\le 3^{n\tsub\deg M}.
+\]
+There exist monic irreducibles $P,Q\in K[t]$ of degrees $n-1,n$, respectively, with $M\mid(P+Q-A)$.
+
+\textup{(ii)} Let $M,A\in K[t]$ and let $n,\ell$ be natural numbers. Suppose that $M$ and $A$ are monic, $\deg A=n$, $n\ge7$, and
+\begin{equation}\label{eq:width}
+ 16\cdot 2^{\omega(M)}n^2\le 3^{(n\tsub\deg M)\tsub 2\ell}.
+\end{equation}
+There exist monic irreducibles $P,Q\in K[t]$ of degrees $n-1,n$, respectively, with $P+Q$ and $A$ equal in $K[t]/(M)$ and
+\[
+ [t^{n\tsub i}](P+Q)=[t^{n\tsub i}]A\qquad(0\le i\le\ell).
+\]
+\end{theorem}
+
+The conditions on the sum in (ii) define a Hayes box. It fixes the residue modulo $M$ and the first $\ell$ coefficients below the leading term. Condition \eqref{eq:width} forces $d+2\ell+7\le n$, where $d=\deg M$ (see Section~\ref{sec:mainproof}).
+
+Effinger and Hayes \cite{EH} study additive problems over finite fields. Bender and Pollack \cite[Theorem~1.1]{BP} count representations of individual monic targets with monic irreducible summands of degrees $n-1$ and $n$. There the odd field size $q$ grows and the degree $n$ is fixed. Their main term for the number of pairs $(P,Q)$ with degrees $(n-1,n)$ is $q^{n-1}/(n(n-1))$. We fix the field and allow the sum to range over a Hayes box.
+
+The proof runs as for residue classes alone, with $G=(K[t]/(M))^\times$ replaced by $G\times T_\ell$, a group that records both the residue modulo $M$ and the $\ell$ coefficients below the leading one. A square-root bound for the $L$-functions of its characters bounds the prime sums twisted by these characters. Parseval's identity then shows that only a few classes contain no prime of degree $n-1$ or $n$. Once the smaller prime $P$ is chosen, the class of the larger prime is forced: its residue is that of $A-P$, and so are its top coefficients. The Chinese remainder theorem gives many choices for the residue of $P$, and under \eqref{eq:width} there are more choices than missed classes, so some choice leaves a forced class that contains a prime.
+
+\section{The character estimate}\label{sec:chars}
+
+Fix a monic $M$, and put $R=K[t]/(M)$, $G=R^\times$ and $d=\deg M$. Write $\bar F$ for the image of $F\in K[t]$ in $R$. Let $\Pj_j$ denote the set of monic irreducible polynomials of degree $j$.
+
+For a natural number $\ell$, let $T_\ell$ be the multiplicative group of polynomials over $K$ with constant coefficient one, taken modulo $x^{\ell+1}$. If $F$ is monic, write $F^*(x)=x^{\deg F}F(1/x)$. For a character $\psi:G\times T_\ell\to\mathbb C^\times$, define
+\[
+ w_\psi(F)=
+ \begin{cases}
+ \psi(\bar F,F^*\bmod x^{\ell+1}) & \text{if }\bar F\in G,\\
+ 0 & \text{otherwise}
+ \end{cases}
+\]
+on monic polynomials. For $\ell=0$ the group $T_0$ is trivial.
+
+We use the following inverse-root bound.
+
+\begin{lemma}\label{lem:roots} For every monic $M$, every $\ell\ge0$ and every nonprincipal character $\psi$ of $G\times T_\ell$, there is a list $\alpha_1,\ldots,\alpha_s$ of complex numbers such that
+\begin{gather}
+ s\le(d+\ell)\tsub1,\qquad |\alpha_i|\le\sqrt3,\label{eq:radius}\\
+ [z^k]\prod_{i=1}^{s}(1-\alpha_i z)
+     =\sum_{\substack{F\ \mathrm{monic}\\\deg F=k}}w_\psi(F)
+          \qquad(k\ge0).\label{eq:poly}
+\end{gather}
+\end{lemma}
+
+\begin{proof}
+For $k\ge d+\ell$, fix the top $\ell$ coefficients of a monic polynomial of degree $k$. The remaining $k-\ell$ coefficients give every residue modulo $M$ equally often. If $\psi$ is trivial on $G$, its restriction to $T_\ell$ is nonprincipal. Each choice of leading coefficients gives one element of $T_\ell$, with the same number of representatives above it for each unit residue. Summing over all leading coefficients and all unit residues gives zero by orthogonality. The constant term is $w_\psi(1)=1$. This gives the factorization and the degree bound. The inverse-root bound is the Weil--Rhin bound \cite[arXiv v2, \S3.1.2, (3.6)--(3.7)]{G}. Indeed, $w_\psi$ is the nonprincipal character of the relation $R_{\ell,M}$ in that reference, extended by zero on nonunits. An elementary proof, which avoids the Riemann hypothesis for curves, is given in \cite{Zhang} \decl{HayesCharacters.weilHayes_moment_bound}.
+\end{proof}
+
+\begin{lemma}\label{lem:char}
+For every $j\ge1$ and every nonprincipal character $\psi$ of $G\times T_\ell$,
+\begin{equation}\label{eq:prime}
+ \left|j\sum_{P\in\Pj_j}w_\psi(P)\right|\le(d+\ell+2)3^{j/2}
+\end{equation}
+\hfill\decl{HayesCharacters.MomentBounds.weighted_fullBoxPrime_bound_le}.
+\end{lemma}
+
+\begin{proof}
+The reciprocal of a product of monic polynomials is the product of their reciprocals. A product of residues is a unit precisely when both factors are units. Thus $w_\psi$ is multiplicative on monic polynomials. Let $\alpha_1,\ldots,\alpha_s$ be the list from Lemma~\ref{lem:roots} for $\psi$. Also $w_\psi(1)=1$. Unique factorization and \eqref{eq:poly} give the formal identity
+\[
+ \prod_{i=1}^{s}(1-\alpha_i z)
+ =\prod_{P\ \mathrm{monic\ irreducible}} (1-w_\psi(P)z^{\deg P})^{-1}.
+\]
+Both sides have constant term one. Taking the logarithmic derivative, multiplying by $z$ and comparing the coefficients of $z^j$ gives
+\begin{equation}\label{eq:log}
+ -\sum_{i=1}^{s}\alpha_i^j
+ =\sum_{h\mid j} h\sum_{P\in\Pj_h}w_\psi(P)^{j/h}
+\end{equation}. The left side has absolute value at most $(d+\ell)3^{j/2}$ by \eqref{eq:radius}.
+
+With weight one on every monic polynomial, the generating series is $(1-3z)^{-1}$. Its logarithmic derivative gives
+\begin{equation}\label{eq:total}
+ \sum_{h\mid j}h|\Pj_h|=3^j\qquad(j\ge1)
+\end{equation}. In particular $h|\Pj_h|\le3^h$ for $h\ge1$. Character values on units have modulus one, and the weight vanishes on nonunits. Thus $|w_\psi(F)|\le1$ (\nolinkurl{HayesCharacters.MomentBounds.fullBoxValue_norm_le_one}). Since every proper divisor of $j$ is at most $\lfloor j/2\rfloor$, the terms with $h<j$ in \eqref{eq:log} contribute in absolute value at most
+\begin{equation}\label{eq:tail}
+ \sum_{1\le h\le\lfloor j/2\rfloor}3^h\le 2\cdot3^{j/2}.
+\end{equation}
+Removing these terms gives \eqref{eq:prime}. At $\ell=0$ this is the bound for the ordinary residue characters.
+\end{proof}
+
+\begin{lemma}\label{lem:mass}
+For $j\ge1$ the total degree of the monic irreducibles of degree $j$ satisfies $j|\Pj_j|\ge 3^j/2$.
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:total} and \eqref{eq:tail},
+\[
+ j|\Pj_j|\ge 3^j-2\cdot3^{j/2}.
+\]
+For $j\ge4$ we have $3^{j/2}\ge4$, which gives the lemma. At $j=1,2,3$, identity \eqref{eq:total} gives $j|\Pj_j|=3,6,24$, respectively.
+\end{proof}
+
+\section{Classes missed by primes}\label{sec:holes}
+
+Put $G_\ell=G\times T_\ell$ and $H_\ell=|G_\ell|$. There are $3^\ell$ choices for the coefficients after the constant term of an element of $T_\ell$, so $H_\ell=|G|3^\ell$. For $j>d$ and $v\in G_\ell$ let $C_{j,\ell}(v)$ count the primes $P$ of degree $j$ with $(\bar P,P^*\bmod x^{\ell+1})=v$. Every prime of degree $j>d$ is coprime to $M$, since every prime factor of $M$ has degree at most $d$. Write $Z_{j,\ell}=\{v\in G_\ell:C_{j,\ell}(v)=0\}$. At $\ell=0$ we identify $G_0$ with $G$.
+
+\begin{lemma}\label{lem:holes}
+For every $j>d$ and $\ell\ge0$,
+\[
+ |Z_{j,\ell}|\le \frac{4H_\ell^2(d+\ell+2)^2}{3^j}
+\], \decl{HayesBoxPrimeSums.BoxArithmetic.box_holes_fraction}.
+\end{lemma}
+
+\begin{proof}
+For $f(v)=jC_{j,\ell}(v)$, define $\widehat f(\psi)=\sum_{v\in G_\ell}f(v)\psi(v)$. Grouping primes by their classes gives
+\[
+ \widehat f(\psi)=j\sum_{P\in\Pj_j}w_\psi(P),
+ \qquad \widehat f(1)=j|\Pj_j|
+\]. The mean $\mu=\widehat f(1)/H_\ell$ satisfies $\mu\ge3^j/(2H_\ell)$ by Lemma~\ref{lem:mass}.
+
+By character orthogonality,
+\[
+ |Z_{j,\ell}|\mu^2
+ \le\sum_{v\in G_\ell}|f(v)-\mu|^2
+ =\frac1{H_\ell}\sum_{\psi\ne1}|\widehat f(\psi)|^2
+\]. The right side is at most $(d+\ell+2)^2 3^j$ by Lemma~\ref{lem:char} and the number of characters. The lower bound for $\mu$ gives the result.
+\end{proof}
+
+\section{Pairs of units}\label{sec:pairs}
+
+Put $H=|G|$. For a polynomial $A$, let
+\[
+ D_A=\{u\in G:\bar A-u\in G\}.
+\]
+Its elements correspond to the ordered pairs $(u,\bar A-u)$ of units with sum $\bar A$. Also $D_0=G$, since the negative of a unit is a unit.
+
+\begin{lemma}\label{lem:local}
+For every monic $M$ and every $A$ one has
+\begin{equation}\label{eq:local}
+ H\le 2^{\omega(M)}|D_A|,
+ \qquad H\le3^d
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $M=\prod_{i=1}^{r}\pi_i^{e_i}$, with distinct monic irreducibles $\pi_i$ and $e_i\ge1$. Put $q_i=3^{\deg\pi_i}$. An element modulo $\pi_i^{e_i}$ is a unit precisely when its reduction modulo $\pi_i$ is nonzero. Each element modulo $\pi_i$ has $q_i^{e_i-1}$ lifts. Hence the number of residues $u$ modulo $\pi_i^{e_i}$ such that $u$ and $A-u$ are both units is
+\begin{equation}\label{eq:localfactor}
+ q_i^{e_i-1}
+ \begin{cases}
+   q_i-1 &\text{if }\pi_i\mid A,\\
+   q_i-2 &\text{if }\pi_i\nmid A.
+ \end{cases}
+\end{equation}
+Indeed, the forbidden residues modulo $\pi_i$ are $0$ and $A\bmod\pi_i$. They coincide precisely when $\pi_i\mid A$.
+
+By the Chinese remainder theorem, $|D_A|$ is the product of \eqref{eq:localfactor} over $i$ \decl{HayesBoxPrimeSums.BoxArithmetic.polynomial_crt_unit_split_count_explicit}. At $A=0$ the same product gives
+\[
+ H=\prod_{i=1}^{r}q_i^{e_i-1}(q_i-1).
+\]
+Since $q_i\ge3$, we have $q_i-1\le2(q_i-2)$. Comparing each pair of factors proves the first bound in \eqref{eq:local}. For $M=1$, both products are empty and have value one. Finally, $G$ injects into $R$, whose $3^d$ elements are the remainders modulo $M$. This proves the second bound.
+\end{proof}
+
+\section{Proof of the theorem}\label{sec:mainproof}
+
+For part (ii), write $d=\deg M$, $r=\omega(M)$ and $g=(n\tsub d)\tsub 2\ell$. Since $16\cdot2^r n^2\ge 16\cdot 7^2>3^6$, condition \eqref{eq:width} gives $g\ge7$. Hence $g=n-d-2\ell$, $d<n-1$, and $\ell\le n$. Put $W=3^g$.
+
+\begin{lemma}\label{lem:budget}
+Under the hypotheses of Theorem~\ref{th:main}(ii),
+\[
+ |Z_{n-1,0}|+|Z_{n,\ell}|<|D_A|.
+\]
+\end{lemma}
+
+\begin{proof}
+Lemma~\ref{lem:local} gives $H\le3^d$. Thus $H3^{2\ell}W\le3^n$ and $HW\le3^n$. By Lemma~\ref{lem:holes},
+\begin{align*}
+ |Z_{n-1,0}|+|Z_{n,\ell}|
+ &\le \frac{4H^2(d+2)^2}{3^{n-1}}+
+       \frac{4(H3^\ell)^2(d+\ell+2)^2}{3^n}\\
+ &\le \bigl(12(d+2)^2+4(d+\ell+2)^2\bigr)\frac{H}{W}\\
+ &<16n^2\frac{H}{W}.
+\end{align*}
+The last inequality uses $d+\ell+2<n$. By \eqref{eq:width} and Lemma~\ref{lem:local},
+\[
+ 16n^2\frac{H}{W}\le \frac{H}{2^r}\le |D_A|.
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+For part (ii), for each $u\in D_A\setminus Z_{n-1,0}$ choose a prime $P_u$ of degree $n-1$ with $\bar P_u=u$. Then $A-P_u$ is monic of degree $n$. The class required of the larger prime is
+\[
+ \left(\bar A-u,(A-P_u)^*\bmod x^{\ell+1}\right)\in G_\ell .
+\]
+The map from $u$ to this class is injective, since its first coordinate determines $u$. At most $|Z_{n-1,0}|$ elements of $D_A$ fail to supply $P_u$. At most $|Z_{n,\ell}|$ of the other elements give a required class missed by primes of degree $n$. Since $|Z_{n-1,0}|+|Z_{n,\ell}|<|D_A|$ by Lemma~\ref{lem:budget}, some $u$ has both primes \decl{HayesBoxPrimeSums.BoxArithmetic.pair_of_few_holes}.
+
+Choose $P=P_u$ and choose $Q$ of degree $n$ in the required class. By its first coordinate, $\overline{P+Q}=\bar A$. By its second coordinate, $Q$ and $A-P$ have the same coefficients of $t^{n-i}$ for every $0\le i\le\ell$, since both have degree $n$. Adding the corresponding coefficients of $P$ gives part (ii).
+
+For part (i), divide $A-t^n$ by $M$ and let $E$ be the remainder. If $M=1$, then $E=0$. Otherwise $\deg E<d$ when $E\ne0$. Condition \eqref{eq:width} at $\ell=0$ gives $d<n$. Hence $B=t^n+E$ is monic of degree $n$ and $\bar B=\bar A$. Apply part (ii) to $B$ at $\ell=0$. The primes satisfy $\overline{P+Q}=\bar B=\bar A$, which gives the required divisibility. The two parts prove Theorem~\ref{th:main} \decl{HayesBoxPrimeSums.prime_sums_in_residue_classes_and_hayes_boxes}.
+\end{proof}
+
+\section*{Use of AI tools}
+The author chose the problem. Codex (OpenAI, GPT-6.2 Astra and GPT-6.2 Sol) carried out the Lean formalization and drafted the manuscript. Claude Code (Anthropic, Claude Opus 5.5) edited the prose. Claude Code (Anthropic, Claude Opus 5.5), Antigravity (Google, Gemini 4 Neon) and Codex (OpenAI, GPT-6.2 Astra) provided independent blind reviews. The author checked every step of the proof and every reference, and takes full responsibility for the content of the paper.
+
+\section*{Statements and declarations}
+{\raggedright
+\textbf{Competing interests.} The author has no competing interests.\par
+\textbf{Funding.} No funding was received for this work.\par
+\textbf{Data availability.} The Lean~4 formalization of Theorem~\ref{th:main} is available at \url{https://github.com/ryzfsu/hayes-box-prime-sums-adjacent-degrees}. The axioms of the main declaration are \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.\par}
+
+\begin{thebibliography}{9}
+\bibitem{BP} A.~O. Bender and P.~Pollack, \emph{On quantitative analogues of the Goldbach and twin prime conjectures over $\mathbb F_q[t]$}, preprint (2009), arXiv:0912.1702.
+\bibitem{EH} G.~W. Effinger and D.~R. Hayes, \emph{Additive number theory of polynomials over a finite field}, Oxford Mathematical Monographs, The Clarendon Press, Oxford University Press, New York, 1991, \url{https://doi.org/10.1093/oso/9780198535836.001.0001}. MR1143282.
+\bibitem{G} O.~Gorodetsky, \emph{Mean values of arithmetic functions in short intervals and in arithmetic progressions in the large-degree limit}, Mathematika \textbf{66} (2020), no.~2, 373--394, \url{https://doi.org/10.1112/mtk.12032}. MR4130329. arXiv:1810.00483v2.
+\bibitem{Zhang} R.~Zhang, \emph{An elementary proof of a square-root bound for Hayes characters}, preprint (2026), \url{https://doi.org/10.5281/zenodo.24936052}.
+\end{thebibliography}
+\end{document}
