@@ -2,7 +2,7 @@
 
 Ruiyi Zhang
 
-DOI: Pending Zenodo reservation.
+DOI: [10.5281/zenodo.24946034](https://doi.org/10.5281/zenodo.24946034)
 
 Over the field with three elements, a sum of two monic primes of degrees $`n-1`$ and $`n`$ can be found in every sufficiently wide residue class, and even with prescribed coefficients just below the leading one. The proof shows that few classes are missed by primes of a given degree and that pairs of units with the required sum outnumber them. The theorem has been checked in Lean 4.
 
@@ -40,14 +40,17 @@ The package includes the formalized character bound from R. Zhang, *An elementar
 
 ## Citation
 
-Ruiyi Zhang, *Sums of two primes of adjacent degrees in Hayes boxes*, 2026.
+Ruiyi Zhang, *Sums of two primes of adjacent degrees in Hayes boxes*, 2026. Preprint, Zenodo. https://doi.org/10.5281/zenodo.24946034
 
 ```bibtex
 @misc{zhang2026hayesbox,
   author = {Zhang, Ruiyi},
   title = {Sums of two primes of adjacent degrees in Hayes boxes},
   year = {2026},
-  url = {https://github.com/ryzfsu/hayes-box-prime-sums-adjacent-degrees}
+  publisher = {Zenodo},
+  note = {Preprint},
+  doi = {10.5281/zenodo.24946034},
+  url = {https://doi.org/10.5281/zenodo.24946034}
 }
 ```
 

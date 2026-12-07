@@ -5,6 +5,9 @@ title: "Sums of two primes of adjacent degrees in Hayes boxes"
 authors:
   - family-names: Zhang
     given-names: Ruiyi
+doi: 10.5281/zenodo.24946034
+url: "https://doi.org/10.5281/zenodo.24946034"
+repository-code: "https://github.com/ryzfsu/hayes-box-prime-sums-adjacent-degrees"
 preferred-citation:
   type: manuscript
   title: "Sums of two primes of adjacent degrees in Hayes boxes"
@@ -12,3 +15,7 @@ preferred-citation:
     - family-names: Zhang
       given-names: Ruiyi
   year: 2026
+  publisher:
+    name: Zenodo
+  doi: 10.5281/zenodo.24946034
+  url: "https://doi.org/10.5281/zenodo.24946034"
