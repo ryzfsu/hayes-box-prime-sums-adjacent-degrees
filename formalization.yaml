@@ -1,0 +1,93 @@
+# Repository: https://github.com/ryzfsu/hayes-box-prime-sums-adjacent-degrees
+version: "v0.4"
+
+project:
+  name: "Sums of two primes of adjacent degrees in Hayes boxes"
+  description: |-
+    Let $`M`$ be a monic polynomial over $`\mathbb F_3[t]`$. Write $`\omega(M)`$
+    for the number of distinct monic irreducible factors of $`M`$. All subtraction
+    in natural-number exponents and coefficient indices is truncated at zero.
+
+    For every polynomial $`A`$ and every natural number $`n \ge 7`$ with
+    $`16 \cdot 2^{\omega(M)} n^2 \le 3^{n-\deg M}`$, there are monic irreducible
+    polynomials $`P,Q`$ of degrees $`n-1,n`$ such that $`M \mid P+Q-A`$.
+
+    For every monic polynomial $`A`$ of degree $`n`$ and all natural numbers
+    $`n \ge 7`$ and $`\ell`$ with
+    $`16 \cdot 2^{\omega(M)} n^2 \le 3^{n-\deg M-2\ell}`$, there are monic
+    irreducible polynomials $`P,Q`$ of degrees $`n-1,n`$ such that
+    $`M \mid P+Q-A`$ and the coefficient of $`t^{n-i}`$ in $`P+Q`$ equals
+    that in $`A`$ for every natural number $`i \le \ell`$.
+
+    Both parts include $`M=1`$, with $`\omega(1)=0`$.
+
+    Background. Effinger and Hayes treat additive problems over polynomial
+    rings. Bender and Pollack (arXiv:0912.1702, Theorem 1.1) count
+    representations of an individual monic target as a sum of monic irreducibles
+    of degrees n-1 and n when the odd field size grows with n fixed. This work
+    fixes the field with three elements and asks for one representation in every
+    sufficiently wide Hayes box, that is, with a prescribed residue modulo M and
+    prescribed coefficients just below the leading one. The character-sum input
+    is the known square-root bound for Hayes characters (Weil, as observed by
+    Rhin; stated by Gorodetsky), used here in the form proved elementarily in
+    the companion paper (doi:10.5281/zenodo.24936052).
+  authors: ["Ruiyi Zhang"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Ruiyi Zhang"]
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11T55", "11P32"]
+
+sources:
+  - title: "Sums of two primes of adjacent degrees in Hayes boxes"
+    authors: ["Ruiyi Zhang"]
+    type: "paper"
+    id: "https://doi.org/10.5281/zenodo.24946034"
+    license: "CC-BY-4.0"
+    location: "https://zenodo.org/records/24946035"
+    relationship: "formalizes"
+    author_endorsement: "participated"
+    note: "The paper is published on Zenodo; this package formalizes its Theorem 1.1."
+
+related_formalizations:
+  - id: "https://github.com/ryzfsu/hayes-characters-square-root-bound"
+    relationship: "builds-on"
+    note: "Bundled subset of the Hayes character moment bound (An elementary proof of a square-root bound for Hayes characters, https://doi.org/10.5281/zenodo.24936052)."
+
+status:
+  scope: >-
+    HayesBoxPrimeSums.prime_sums_in_residue_classes_and_hayes_boxes proves
+    both clauses of Theorem 1.1. The independent Challenge contains one
+    deliberate theorem placeholder.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "HayesBoxPrimeSums.prime_sums_in_residue_classes_and_hayes_boxes"
+      file: "HayesBoxPrimeSums/PrimeSumTheorem.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "Codex"
+      tool_setup: >-
+        Codex assisted with the Lean formalization and its correspondence
+        with the manuscript.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    A Codex Sol reader reviewed an earlier manuscript version for mathematical
+    issues and reported none. The review covered the residue and box clauses
+    and their derivation from the companion moment estimate.
+
+alignment:
+  namespace: "HayesBoxPrimeSums"
+  statements:
+    - source: "Theorem 1.1"
+      lean: "HayesBoxPrimeSums.prime_sums_in_residue_classes_and_hayes_boxes"
+      module: "HayesBoxPrimeSums.PrimeSumTheorem"
