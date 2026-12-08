@@ -2,7 +2,10 @@
 
 Ruiyi Zhang
 
-DOI: [10.5281/zenodo.24946034](https://doi.org/10.5281/zenodo.24946034)
+DOI: [10.5281/zenodo.24946034](https://doi.org/10.5281/zenodo.24946034)  
+Lean (Palomar): [PALOMAR-2026-12-08-000019](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000019), verified at commit
+[`94dcfc9acd9ca19e817b1d7812415a414cf5e389`](https://github.com/ryzfsu/hayes-box-prime-sums-adjacent-degrees/tree/94dcfc9acd9ca19e817b1d7812415a414cf5e389) of the `palomar` branch
+(its Lean files are identical to [`lean/`](lean/) on `main`)
 
 Over the field with three elements, a sum of two monic primes of degrees $`n-1`$ and $`n`$ can be found in every sufficiently wide residue class, and even with prescribed coefficients just below the leading one. The proof shows that few classes are missed by primes of a given degree and that pairs of units with the required sum outnumber them. The theorem has been checked in Lean 4.
 
@@ -33,6 +36,8 @@ The Lean declaration is `HayesBoxPrimeSums.prime_sums_in_residue_classes_and_hay
 `Solution.lean` imports the proof and the companion Weil–Hayes moment bound.
 
 ## Lean
+
+The Palomar registry entry [PALOMAR-2026-12-08-000019](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000019) registers commit 94dcfc9acd9ca19e817b1d7812415a414cf5e389 of the `palomar` branch.
 
 The [Lean package](lean/) includes the challenge statement, solution and build instructions. Theorem 1.1 is `HayesBoxPrimeSums.prime_sums_in_residue_classes_and_hayes_boxes`. Its axioms are `propext`, `Classical.choice` and `Quot.sound`.
 
